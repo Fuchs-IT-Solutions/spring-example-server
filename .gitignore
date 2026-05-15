@@ -1,0 +1,66 @@
+# ===== Build artifacts =====
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# ===== Maven =====
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+release.properties
+
+# ===== IDE: IntelliJ IDEA =====
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ===== IDE: Eclipse =====
+.project
+.classpath
+.settings/
+.factorypath
+
+# ===== IDE: VS Code =====
+.vscode/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Local / secret config =====
+.env
+.env.local
+.env.*.local
+application-local.properties
+application-local.yml
+
+# ===== Secrets / Keystores (ISO 27001 A.5.17, A.8.24) =====
+*.p12
+*.jks
+*.pfx
+*.key
+*.pem
+*.crt
+!**/test-resources/**/*.pem
+!**/test-resources/**/*.crt
+
+# ===== Spring Boot devtools =====
+.spring-boot-devtools.properties
+
+# ===== Test reports / coverage =====
+jacoco.exec
+*.jacoco
+surefire-reports/
+failsafe-reports/
+
+# ===== SBOM artefacts (generiert bei Build) =====
+bom.json
+bom.xml
