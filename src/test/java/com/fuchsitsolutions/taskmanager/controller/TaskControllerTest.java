@@ -8,9 +8,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
@@ -18,12 +20,19 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.hamcrest.Matchers.*;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * Controller-Unit-Tests. SecurityFilterChain ist deaktiviert (addFilters=false),
+ * Authentifizierung wird via {@link WithMockUser} simuliert. Vollständige
+ * Filter-Chain-Verifikation siehe {@code AuthIntegrationTest}.
+ */
 @WebMvcTest(TaskController.class)
+@AutoConfigureMockMvc(addFilters = false)
+@WithMockUser(username = "alice", roles = "USER")
 class TaskControllerTest {
 
     @Autowired
@@ -48,7 +57,8 @@ class TaskControllerTest {
             LocalDateTime.now(),
             LocalDateTime.now(),
             1L,
-            "Learning"
+            "Learning",
+            "alice"
         );
     }
 
@@ -60,7 +70,8 @@ class TaskControllerTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$", hasSize(1)))
             .andExpect(jsonPath("$[0].id", is(1)))
-            .andExpect(jsonPath("$[0].title", is("Test Task")));
+            .andExpect(jsonPath("$[0].title", is("Test Task")))
+            .andExpect(jsonPath("$[0].ownerUsername", is("alice")));
     }
 
     @Test
@@ -116,5 +127,4 @@ class TaskControllerTest {
         mockMvc.perform(delete("/api/v1/tasks/1"))
             .andExpect(status().isNoContent());
     }
-
 }

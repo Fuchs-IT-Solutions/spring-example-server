@@ -59,7 +59,6 @@ class CategoryServiceTest {
     @Test
     void testGetCategoryById_Success() {
         when(categoryRepository.findById(1L)).thenReturn(Optional.of(category));
-        when(taskMapper.toResponse(any())).thenReturn(null);
 
         CategoryDetailResponse result = categoryService.getCategoryById(1L);
 

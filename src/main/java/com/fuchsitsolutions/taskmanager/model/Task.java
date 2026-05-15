@@ -54,4 +54,12 @@ public class Task {
     @JoinColumn(name = "category_id")
     private Category category;
 
+    /**
+     * Owner — der User, der diese Task erstellt hat.
+     * ISO 27001 A.5.18 (Access rights), A.8.3 (Information access restriction).
+     */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "owner_id", nullable = false, foreignKey = @ForeignKey(name = "fk_task_owner"))
+    private User owner;
+
 }

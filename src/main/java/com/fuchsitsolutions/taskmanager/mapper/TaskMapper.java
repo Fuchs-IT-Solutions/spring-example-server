@@ -4,6 +4,7 @@ import com.fuchsitsolutions.taskmanager.dto.request.CreateTaskRequest;
 import com.fuchsitsolutions.taskmanager.dto.request.UpdateTaskRequest;
 import com.fuchsitsolutions.taskmanager.dto.response.TaskResponse;
 import com.fuchsitsolutions.taskmanager.model.Task;
+import com.fuchsitsolutions.taskmanager.model.enums.TaskStatus;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -19,7 +20,8 @@ public class TaskMapper {
             task.getCreatedAt(),
             task.getUpdatedAt(),
             task.getCategory() != null ? task.getCategory().getId() : null,
-            task.getCategory() != null ? task.getCategory().getName() : null
+            task.getCategory() != null ? task.getCategory().getName() : null,
+            task.getOwner() != null ? task.getOwner().getUsername() : null
         );
     }
 
@@ -27,7 +29,7 @@ public class TaskMapper {
         return Task.builder()
             .title(request.title())
             .description(request.description())
-            .status(request.status() != null ? request.status() : com.fuchsitsolutions.taskmanager.model.enums.TaskStatus.TODO)
+            .status(request.status() != null ? request.status() : TaskStatus.TODO)
             .dueDate(request.dueDate())
             .build();
     }
@@ -46,5 +48,4 @@ public class TaskMapper {
             task.setDueDate(request.dueDate());
         }
     }
-
 }

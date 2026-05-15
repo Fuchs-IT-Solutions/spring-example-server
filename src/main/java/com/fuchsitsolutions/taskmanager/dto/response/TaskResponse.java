@@ -14,5 +14,6 @@ public record TaskResponse(
     LocalDateTime createdAt,
     LocalDateTime updatedAt,
     Long categoryId,
-    String categoryName
+    String categoryName,
+    String ownerUsername
 ) {}
