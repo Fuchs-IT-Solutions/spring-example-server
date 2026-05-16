@@ -1,0 +1,40 @@
+# Build-Artefakte (werden im Build neu erzeugt)
+target/
+build/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.github/
+
+# Local Secrets
+.env
+.env.local
+
+# Docs (nicht im Image)
+docs/
+*.md
+!HELP.md
+
+# Tests
+src/test/
+
+# Misc
+.mvn/
+mvnw
+mvnw.cmd
+scripts/
+target/
+
+# Keystore-Files NICHT auf default ausschliessen — sie sind ggf. needed,
+# aber NICHT in Production-Images.

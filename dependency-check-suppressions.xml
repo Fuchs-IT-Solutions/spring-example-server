@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OWASP Dependency-Check Suppression-File.
+  Hier dokumentieren wir akzeptierte False-Positives oder bewusst nicht
+  gefixte Findings (z.B. wenn nicht ausnutzbar im Kontext).
+
+  ISO 27001 A.8.8 (Vulnerability Management) — auch Risk-Acceptance
+  muss dokumentiert sein.
+-->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+
+    <!-- Beispiel-Stub. Jede Suppression braucht:
+         - filePath oder regex
+         - cve oder cvssBelow
+         - notes mit Begruendung + Datum + Reviewer
+
+    <suppress>
+        <notes>Reason: not exploitable because... | reviewed by: <name> on YYYY-MM-DD</notes>
+        <filePath regex="true">.*example.*\.jar</filePath>
+        <cve>CVE-2020-XXXX</cve>
+    </suppress>
+    -->
+
+</suppressions>
