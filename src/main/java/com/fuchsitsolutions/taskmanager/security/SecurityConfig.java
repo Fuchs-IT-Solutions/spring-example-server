@@ -46,6 +46,7 @@ public class SecurityConfig {
 
     private static final List<String> PUBLIC_GET_PATHS = List.of(
             "/actuator/health",
+            "/actuator/health/**",
             "/actuator/info"
     );
 
@@ -92,7 +93,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/register",
                                 "/api/v1/auth/refresh").permitAll()
                         .requestMatchers(HttpMethod.GET, PUBLIC_GET_PATHS.toArray(String[]::new)).permitAll()
-                        // H2-Console nur im Dev-Profil (siehe application-dev.properties) — produktiv blockiert
+                        // Prometheus-Metriken nur fuer ADMIN (ISO 27001 A.8.2 Privileged Access)
+                        .requestMatchers("/actuator/prometheus").hasRole("ADMIN")
+                        .requestMatchers("/actuator/**").hasRole("ADMIN")
+                        // H2-Console nur im Dev-Profil — produktiv blockiert
                         .requestMatchers("/h2-console/**").denyAll()
                         .anyRequest().authenticated()
                 )

@@ -87,6 +87,18 @@
             <version>8.0</version>
         </dependency>
 
+        <!-- Spring Boot Actuator: health, info, metrics (ISO 27001 A.8.6, A.8.16) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Micrometer Prometheus Registry: Metriken-Export (NIS2 Art. 21(2)(f)) -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+
         <!-- H2 Database -->
         <dependency>
             <groupId>com.h2database</groupId>
