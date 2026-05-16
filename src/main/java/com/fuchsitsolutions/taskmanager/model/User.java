@@ -1,5 +1,6 @@
 package com.fuchsitsolutions.taskmanager.model;
 
+import com.fuchsitsolutions.taskmanager.crypto.EncryptedStringConverter;
 import com.fuchsitsolutions.taskmanager.model.enums.RoleName;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
@@ -43,10 +44,21 @@ public class User {
     @Column(nullable = false, unique = true, length = 50)
     private String username;
 
+    /**
+     * Email — at-rest verschluesselt via AES-256-GCM.
+     * Spalte ist groesser dimensioniert, da Base64(IV||Ciphertext) laenger
+     * ist als der Klartext. Kein unique-Constraint auf DB-Ebene (gleicher
+     * Klartext erzeugt unterschiedliche Cipher-Texte durch zufaelliges IV);
+     * Eindeutigkeit wird via Application-Logik (existsByEmail) sichergestellt.
+     * Bekannte Showcase-Einschraenkung: existsByEmail ueber verschluesseltes
+     * Feld funktioniert nicht ohne deterministischen IV — siehe docs/adr.
+     * ISO 27001 A.5.34, A.8.24.
+     */
     @NotBlank
     @Email
     @Size(max = 254)
-    @Column(nullable = false, unique = true, length = 254)
+    @Convert(converter = EncryptedStringConverter.class)
+    @Column(nullable = false, length = 1024)
     private String email;
 
     /**

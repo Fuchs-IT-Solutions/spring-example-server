@@ -14,7 +14,8 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
  * Stellt JwtEncoder / JwtDecoder als Spring Beans bereit (RS256).
  */
 @Configuration
-@EnableConfigurationProperties(RsaKeyProperties.class)
+@EnableConfigurationProperties({RsaKeyProperties.class,
+        com.fuchsitsolutions.taskmanager.crypto.EncryptionProperties.class})
 public class JwtConfig {
 
     @Bean
