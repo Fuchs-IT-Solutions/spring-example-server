@@ -11,6 +11,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -25,6 +27,7 @@ import java.util.Set;
         @Index(name = "idx_users_username", columnList = "username", unique = true),
         @Index(name = "idx_users_email", columnList = "email", unique = true)
 })
+@Audited
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -48,9 +51,11 @@ public class User {
 
     /**
      * BCrypt-Hash (60 chars). NIEMALS in Logs oder Responses ausgeben.
-     * ISO 27001 A.5.17, A.8.24 (Cryptography).
+     * Auch nicht in Envers-History (NotAudited).
+     * ISO 27001 A.5.17, A.8.24 (Cryptography), A.8.11 (Data Masking).
      */
     @NotBlank
+    @NotAudited
     @Column(name = "password_hash", nullable = false, length = 60)
     private String passwordHash;
 
