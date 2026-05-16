@@ -84,7 +84,7 @@
         <dependency>
             <groupId>net.logstash.logback</groupId>
             <artifactId>logstash-logback-encoder</artifactId>
-            <version>8.0</version>
+            <version>9.0</version>
         </dependency>
 
         <!-- Spring Boot Actuator: health, info, metrics (ISO 27001 A.8.6, A.8.16) -->
